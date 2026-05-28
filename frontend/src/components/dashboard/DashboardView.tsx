@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import {
   HiLockClosed,
   HiChartBar,
@@ -9,17 +10,41 @@ import {
   HiFire,
   HiBolt,
   HiCheckCircle,
+  HiArrowRight,
 } from "react-icons/hi2";
 import { GlassCard } from "../ui/GlassCard";
 import { StatCard } from "../ui/StatCard";
 
 const recentTransactions = [
-  { type: "Swap", pair: "EMBER → BLAZE", amount: "1,000.00", value: "$1,000", time: "2 min ago", status: "success" },
-  { type: "Add LP", pair: "EMBER + BLAZE", amount: "5,000.00", value: "$10,000", time: "15 min ago", status: "success" },
-  { type: "Swap", pair: "BLAZE → EMBER", amount: "500.00", value: "$500", time: "32 min ago", status: "success" },
-  { type: "Remove LP", pair: "EMBER + BLAZE", amount: "250.00", value: "$500", time: "1 hr ago", status: "success" },
-  { type: "Swap", pair: "EMBER → BLAZE", amount: "2,500.00", value: "$2,500", time: "2 hr ago", status: "success" },
+  { type: "Swap", pair: "EMBER → BLAZE", amount: "1,000.00", value: "$1,000.00", time: "2 min ago", status: "success" },
+  { type: "Add LP", pair: "EMBER + BLAZE", amount: "5,000.00", value: "$10,000.00", time: "15 min ago", status: "success" },
+  { type: "Swap", pair: "BLAZE → EMBER", amount: "500.00", value: "$500.00", time: "32 min ago", status: "success" },
+  { type: "Remove LP", pair: "EMBER + BLAZE", amount: "250.00", value: "$500.00", time: "1 hr ago", status: "success" },
+  { type: "Swap", pair: "EMBER → BLAZE", amount: "2,500.00", value: "$2,500.00", time: "2 hr ago", status: "success" },
 ];
+
+const sparklineData: Record<string, number[]> = {
+  tvl: [60, 70, 65, 80, 90],
+  volume: [50, 65, 55, 75, 80],
+  fees: [40, 55, 60, 50, 70],
+  swaps: [45, 60, 70, 65, 85],
+};
+
+function MiniSparkline({ data, color }: { data: number[]; color: string }) {
+  return (
+    <div className="flex items-end gap-[2px] h-4">
+      {data.map((v, i) => (
+        <motion.div
+          key={i}
+          initial={{ height: 0 }}
+          animate={{ height: `${v}%` }}
+          transition={{ delay: i * 0.06, duration: 0.3 }}
+          className={`w-[4px] rounded-full ${color}`}
+        />
+      ))}
+    </div>
+  );
+}
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -34,6 +59,15 @@ const itemVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
+const rowVariants = {
+  hidden: { opacity: 0, x: -20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { delay: 0.05 * i + 0.3, duration: 0.35 },
+  }),
+};
+
 export function DashboardView() {
   return (
     <motion.div
@@ -42,47 +76,69 @@ export function DashboardView() {
       animate="visible"
       className="space-y-8"
     >
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          title="Total Value Locked"
-          value="$200,000"
-          change="+12.5%"
-          delay={0}
-          icon={
-            <HiLockClosed className="w-6 h-6 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
-          }
-        />
-        <StatCard
-          title="24h Volume"
-          value="$45,230"
-          change="+8.3%"
-          delay={0.1}
-          icon={
-            <HiChartBar className="w-6 h-6 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
-          }
-        />
-        <StatCard
-          title="24h Fees"
-          value="$135.69"
-          change="+5.1%"
-          delay={0.2}
-          icon={
-            <HiBanknotes className="w-6 h-6 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
-          }
-        />
-        <StatCard
-          title="Total Swaps"
-          value="1,247"
-          change="+23"
-          delay={0.3}
-          icon={
-            <HiArrowPath className="w-6 h-6 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
-          }
-        />
+      {/* Protocol Health + Stats Grid */}
+      <div className="flex items-center gap-3 mb-2">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20">
+          <motion.div
+            className="w-2 h-2 rounded-full bg-green-400"
+            animate={{ opacity: [1, 0.4, 1] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          />
+          <span className="text-xs text-green-400 font-medium">Protocol Healthy</span>
+        </div>
       </div>
 
-      {/* Visual separator */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="relative">
+          <StatCard
+            title="Total Value Locked"
+            value="$200,000"
+            change="+12.5%"
+            delay={0}
+            icon={<HiLockClosed className="w-6 h-6 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />}
+          />
+          <div className="absolute top-3 right-3">
+            <MiniSparkline data={sparklineData.tvl} color="bg-ember-400" />
+          </div>
+        </div>
+        <div className="relative">
+          <StatCard
+            title="24h Volume"
+            value="$45,230"
+            change="+8.3%"
+            delay={0.1}
+            icon={<HiChartBar className="w-6 h-6 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />}
+          />
+          <div className="absolute top-3 right-3">
+            <MiniSparkline data={sparklineData.volume} color="bg-orange-400" />
+          </div>
+        </div>
+        <div className="relative">
+          <StatCard
+            title="24h Fees"
+            value="$135.69"
+            change="+5.1%"
+            delay={0.2}
+            icon={<HiBanknotes className="w-6 h-6 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />}
+          />
+          <div className="absolute top-3 right-3">
+            <MiniSparkline data={sparklineData.fees} color="bg-yellow-400" />
+          </div>
+        </div>
+        <div className="relative">
+          <StatCard
+            title="Total Swaps"
+            value="1,247"
+            change="+23"
+            delay={0.3}
+            icon={<HiArrowPath className="w-6 h-6 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />}
+          />
+          <div className="absolute top-3 right-3">
+            <MiniSparkline data={sparklineData.swaps} color="bg-green-400" />
+          </div>
+        </div>
+      </div>
+
       <div className="h-px bg-gradient-to-r from-transparent via-ember-500/20 to-transparent" />
 
       {/* Pool Overview & User Positions */}
@@ -106,6 +162,19 @@ export function DashboardView() {
                 <div className="text-right">
                   <p className="font-medium text-white font-mono">$200,000</p>
                   <p className="text-sm text-green-400 font-mono">+12.5%</p>
+                </div>
+              </div>
+
+              {/* Mini pool composition bar */}
+              <div>
+                <p className="text-xs text-gray-500 mb-2">Pool Composition</p>
+                <div className="h-3 w-full rounded-full overflow-hidden flex">
+                  <div className="w-1/2 h-full bg-gradient-to-r from-ember-600 to-ember-400 rounded-l-full" />
+                  <div className="w-1/2 h-full bg-gradient-to-r from-orange-400 to-orange-500 rounded-r-full" />
+                </div>
+                <div className="flex justify-between mt-1 text-[11px] text-gray-500 font-mono">
+                  <span>EMBER 50%</span>
+                  <span>BLAZE 50%</span>
                 </div>
               </div>
 
@@ -170,6 +239,24 @@ export function DashboardView() {
                     <p className="text-white font-medium font-mono">1,000.00</p>
                   </div>
                 </div>
+
+                {/* Manage / Remove action buttons */}
+                <div className="flex gap-2 mt-4 pt-3 border-t border-white/[0.04]">
+                  <Link href="/liquidity" className="flex-1">
+                    <button className="w-full py-2 rounded-lg text-xs font-medium text-ember-400
+                                       bg-ember-500/10 border border-ember-500/20
+                                       hover:bg-ember-500/20 transition-all">
+                      Manage
+                    </button>
+                  </Link>
+                  <Link href="/liquidity" className="flex-1">
+                    <button className="w-full py-2 rounded-lg text-xs font-medium text-gray-400
+                                       bg-white/5 border border-white/10
+                                       hover:text-white hover:bg-white/10 transition-all">
+                      Remove
+                    </button>
+                  </Link>
+                </div>
               </div>
 
               <div className="p-3 rounded-xl bg-ember-500/5 border border-ember-500/10 text-center">
@@ -182,7 +269,6 @@ export function DashboardView() {
         </motion.div>
       </div>
 
-      {/* Visual separator */}
       <div className="h-px bg-gradient-to-r from-transparent via-ember-500/20 to-transparent" />
 
       {/* Recent Transactions */}
@@ -205,10 +291,12 @@ export function DashboardView() {
                 {recentTransactions.map((tx, i) => (
                   <motion.tr
                     key={i}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 * i + 0.3 }}
-                    className="border-b border-white/[0.02] hover:bg-white/[0.03] transition-all duration-200 group"
+                    custom={i}
+                    variants={rowVariants}
+                    initial="hidden"
+                    animate="visible"
+                    className="border-b border-white/[0.02] hover:bg-white/[0.03] transition-all duration-200 group
+                               hover:border-l-2 hover:border-l-ember-500/50"
                   >
                     <td className="py-3.5 text-sm">
                       <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold
@@ -231,6 +319,14 @@ export function DashboardView() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          {/* View All Transactions */}
+          <div className="mt-4 pt-3 border-t border-white/[0.04] text-center">
+            <button className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-ember-400 transition-colors group">
+              View all transactions
+              <HiArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </button>
           </div>
         </GlassCard>
       </motion.div>

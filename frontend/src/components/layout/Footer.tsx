@@ -1,15 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { HiFire } from "react-icons/hi2";
+import { HiFire, HiArrowUp } from "react-icons/hi2";
 import { RiTwitterXFill, RiDiscordFill, RiGithubFill } from "react-icons/ri";
 
 export function Footer() {
   return (
     <motion.footer
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.5 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
       className="relative z-10 mt-20"
     >
       {/* Top gradient line separator */}
@@ -32,28 +33,28 @@ export function Footer() {
               A decentralized exchange built for the next generation of DeFi.
               Trade, provide liquidity, and earn rewards.
             </p>
-            {/* Social icons */}
+            {/* Social icons with individual brand colors */}
             <div className="flex items-center gap-3">
               <a
                 href="#"
-                className="p-2 rounded-lg bg-white/5 text-gray-500 hover:text-ember-400
-                           hover:bg-white/10 transition-all hover:shadow-[0_0_12px_rgba(255,51,51,0.2)]"
+                className="p-2 rounded-lg bg-white/5 text-gray-500 hover:text-white
+                           hover:bg-white/10 transition-all hover:shadow-[0_0_12px_rgba(255,255,255,0.1)]"
               >
-                <RiTwitterXFill className="w-4 h-4 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                <RiTwitterXFill className="w-4 h-4" />
               </a>
               <a
                 href="#"
-                className="p-2 rounded-lg bg-white/5 text-gray-500 hover:text-ember-400
-                           hover:bg-white/10 transition-all hover:shadow-[0_0_12px_rgba(255,51,51,0.2)]"
+                className="p-2 rounded-lg bg-white/5 text-gray-500 hover:text-[#5865F2]
+                           hover:bg-[#5865F2]/10 transition-all hover:shadow-[0_0_12px_rgba(88,101,242,0.25)]"
               >
-                <RiDiscordFill className="w-4 h-4 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                <RiDiscordFill className="w-4 h-4" />
               </a>
               <a
                 href="#"
-                className="p-2 rounded-lg bg-white/5 text-gray-500 hover:text-ember-400
-                           hover:bg-white/10 transition-all hover:shadow-[0_0_12px_rgba(255,51,51,0.2)]"
+                className="p-2 rounded-lg bg-white/5 text-gray-500 hover:text-white
+                           hover:bg-white/10 transition-all hover:shadow-[0_0_12px_rgba(255,255,255,0.1)]"
               >
-                <RiGithubFill className="w-4 h-4 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                <RiGithubFill className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -98,28 +99,47 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Community Links */}
+          {/* Newsletter Signup */}
           <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Community</h4>
-            <ul className="space-y-2.5">
-              {["Discord", "Twitter", "Blog", "Governance"].map((item) => (
-                <li key={item}>
-                  <a
-                    href="#"
-                    className="text-sm text-gray-500 hover:text-ember-400 transition-colors
-                               relative group"
-                  >
-                    {item}
-                    <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-ember-400
-                                     group-hover:w-full transition-all duration-300" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <h4 className="text-sm font-semibold text-white mb-4">Stay Updated</h4>
+            <p className="text-sm text-gray-500 mb-3">
+              Get the latest EmberDEX news and updates.
+            </p>
+            <div className="flex gap-2">
+              <input
+                type="email"
+                placeholder="your@email.com"
+                className="flex-1 min-w-0 bg-white/5 border border-white/10 rounded-lg px-3 py-2
+                           text-sm text-white placeholder-gray-600
+                           focus:outline-none focus:border-ember-500/50 transition-colors"
+              />
+              <button
+                className="px-3 py-2 bg-ember-500/20 border border-ember-500/30 rounded-lg
+                           text-sm text-ember-400 hover:bg-ember-500/30 transition-colors
+                           whitespace-nowrap"
+              >
+                Subscribe
+              </button>
+            </div>
+            <p className="text-[10px] text-gray-600 mt-2">No spam. Unsubscribe anytime.</p>
           </div>
         </div>
 
-        <div className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent mt-10 mb-6" />
+        {/* Built with tech stack */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-10 pt-8 border-t border-white/[0.04]">
+          <span className="text-xs text-gray-600">Built with</span>
+          {["Next.js", "Solidity", "Three.js"].map((tech) => (
+            <span
+              key={tech}
+              className="text-[11px] text-gray-500 bg-white/[0.04] border border-white/[0.06]
+                         px-2.5 py-1 rounded-md hover:border-ember-500/20 transition-colors"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent mt-8 mb-6" />
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-gray-600">
@@ -140,7 +160,23 @@ export function Footer() {
               Privacy
               <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-ember-400 group-hover:w-full transition-all duration-300" />
             </a>
+            {/* Back to top button */}
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="flex items-center gap-1.5 text-xs text-gray-600 hover:text-ember-400
+                         transition-colors ml-2 group"
+            >
+              <HiArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
+              Back to top
+            </button>
           </div>
+        </div>
+
+        {/* Large EmberDEX wordmark */}
+        <div className="text-center mt-10 select-none pointer-events-none overflow-hidden">
+          <span className="text-6xl sm:text-8xl lg:text-9xl font-extrabold text-white/[0.02] tracking-tighter">
+            EmberDEX
+          </span>
         </div>
       </div>
     </motion.footer>

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "@/styles/globals.css";
 import { Web3Provider } from "@/context/Web3Provider";
 import { Toaster } from "react-hot-toast";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
 
 export const metadata: Metadata = {
   title: "EmberDEX — Decentralized Exchange",
@@ -14,8 +15,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark ${inter.variable} ${spaceGrotesk.variable}`}>
       <body className={`${inter.className} bg-dark-900 text-white antialiased`}>
+        <style>{`h1,h2,h3,h4,h5,h6{font-family:var(--font-space-grotesk),sans-serif}`}</style>
         <Web3Provider>
           {children}
           <Toaster
