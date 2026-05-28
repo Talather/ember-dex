@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
+import { HiPlus, HiMinus, HiLockClosed, HiChartBar } from "react-icons/hi2";
+import { RiWaterFlashFill } from "react-icons/ri";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AddLiquidity } from "@/components/liquidity/AddLiquidity";
@@ -28,8 +30,11 @@ export default function LiquidityPage() {
           className="max-w-7xl mx-auto"
         >
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-white mb-2">Liquidity</h1>
-            <p className="text-gray-400">
+            <div className="flex items-center justify-center gap-3 mb-3">
+              <RiWaterFlashFill className="w-7 h-7 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+              <h1 className="text-3xl font-bold text-white">Liquidity</h1>
+            </div>
+            <p className="text-gray-400 max-w-md mx-auto">
               Add or remove liquidity to earn trading fees
             </p>
           </div>
@@ -41,7 +46,7 @@ export default function LiquidityPage() {
                 <button
                   key={t}
                   onClick={() => setTab(t)}
-                  className={`relative px-6 py-2.5 rounded-lg text-sm font-medium transition-colors
+                  className={`relative px-6 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2
                     ${tab === t ? "text-white" : "text-gray-400 hover:text-white"}`}
                 >
                   {tab === t && (
@@ -50,6 +55,11 @@ export default function LiquidityPage() {
                       className="absolute inset-0 rounded-lg bg-ember-500/20 border border-ember-500/20"
                       transition={{ type: "spring", duration: 0.4 }}
                     />
+                  )}
+                  {t === "add" ? (
+                    <HiPlus className="relative z-10 w-4 h-4 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                  ) : (
+                    <HiMinus className="relative z-10 w-4 h-4 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
                   )}
                   <span className="relative z-10 capitalize">{t} Liquidity</span>
                 </button>
@@ -68,16 +78,25 @@ export default function LiquidityPage() {
           >
             <div className="grid grid-cols-3 gap-4 text-center text-sm">
               <div>
-                <p className="text-gray-500">Pool TVL</p>
-                <p className="text-white font-medium">$200,000</p>
+                <div className="flex items-center justify-center gap-1.5 mb-1">
+                  <HiLockClosed className="w-3.5 h-3.5 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                  <p className="text-gray-500">Pool TVL</p>
+                </div>
+                <p className="text-white font-medium font-mono">$200,000</p>
               </div>
               <div>
-                <p className="text-gray-500">APY</p>
-                <p className="text-green-400 font-medium">24.8%</p>
+                <div className="flex items-center justify-center gap-1.5 mb-1">
+                  <HiChartBar className="w-3.5 h-3.5 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                  <p className="text-gray-500">APY</p>
+                </div>
+                <p className="text-green-400 font-medium font-mono">24.8%</p>
               </div>
               <div>
-                <p className="text-gray-500">Your Share</p>
-                <p className="text-white font-medium">1.00%</p>
+                <div className="flex items-center justify-center gap-1.5 mb-1">
+                  <RiWaterFlashFill className="w-3.5 h-3.5 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                  <p className="text-gray-500">Your Share</p>
+                </div>
+                <p className="text-white font-medium font-mono">1.00%</p>
               </div>
             </div>
           </motion.div>

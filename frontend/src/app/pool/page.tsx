@@ -3,6 +3,14 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import {
+  HiFire,
+  HiBolt,
+  HiLockClosed,
+  HiChartBar,
+  HiBanknotes,
+} from "react-icons/hi2";
+import { HiSquares2X2 } from "react-icons/hi2";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -16,8 +24,8 @@ const AnimatedBackground = dynamic(
 const pools = [
   {
     id: "ember-blaze",
-    tokenA: { symbol: "EMBER", icon: "🔥" },
-    tokenB: { symbol: "BLAZE", icon: "⚡" },
+    tokenA: { symbol: "EMBER" },
+    tokenB: { symbol: "BLAZE" },
     tvl: "$200,000",
     volume24h: "$45,230",
     fees24h: "$135.69",
@@ -41,7 +49,10 @@ export default function PoolPage() {
         >
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="text-3xl font-bold text-white mb-2">Pools</h1>
+              <div className="flex items-center gap-3 mb-2">
+                <HiSquares2X2 className="w-7 h-7 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                <h1 className="text-3xl font-bold text-white">Pools</h1>
+              </div>
               <p className="text-gray-400">Browse available liquidity pools</p>
             </div>
             <Link href="/liquidity">
@@ -58,13 +69,16 @@ export default function PoolPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
               >
-                <GlassCard className="p-6">
+                <GlassCard className="p-6 relative overflow-hidden">
+                  {/* Top accent line */}
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-ember-500/40 to-transparent" />
+
                   <div className="flex flex-col lg:flex-row lg:items-center gap-6">
                     {/* Pool Identity */}
                     <div className="flex items-center gap-3 min-w-[200px]">
                       <div className="flex -space-x-1">
-                        <span className="text-3xl">{pool.tokenA.icon}</span>
-                        <span className="text-3xl">{pool.tokenB.icon}</span>
+                        <HiFire className="w-8 h-8 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                        <HiBolt className="w-8 h-8 text-orange-400 drop-shadow-[0_0_8px_rgba(255,140,0,0.6)]" />
                       </div>
                       <div>
                         <h3 className="text-lg font-semibold text-white">
@@ -77,20 +91,32 @@ export default function PoolPage() {
                     {/* Pool Stats */}
                     <div className="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-4">
                       <div>
-                        <p className="text-sm text-gray-400">TVL</p>
-                        <p className="text-lg font-semibold text-white">{pool.tvl}</p>
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <HiLockClosed className="w-3.5 h-3.5 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                          <p className="text-sm text-gray-400">TVL</p>
+                        </div>
+                        <p className="text-lg font-semibold text-white font-mono">{pool.tvl}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-400">24h Volume</p>
-                        <p className="text-lg font-semibold text-white">{pool.volume24h}</p>
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <HiChartBar className="w-3.5 h-3.5 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                          <p className="text-sm text-gray-400">24h Volume</p>
+                        </div>
+                        <p className="text-lg font-semibold text-white font-mono">{pool.volume24h}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-400">24h Fees</p>
-                        <p className="text-lg font-semibold text-white">{pool.fees24h}</p>
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <HiBanknotes className="w-3.5 h-3.5 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                          <p className="text-sm text-gray-400">24h Fees</p>
+                        </div>
+                        <p className="text-lg font-semibold text-white font-mono">{pool.fees24h}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-400">APY</p>
-                        <p className="text-lg font-semibold text-green-400">{pool.apy}</p>
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <HiChartBar className="w-3.5 h-3.5 text-green-400 drop-shadow-[0_0_8px_rgba(74,222,128,0.5)]" />
+                          <p className="text-sm text-gray-400">APY</p>
+                        </div>
+                        <p className="text-lg font-semibold text-green-400 font-mono">{pool.apy}</p>
                       </div>
                     </div>
 
@@ -105,17 +131,19 @@ export default function PoolPage() {
                   {/* Reserves */}
                   <div className="mt-4 pt-4 border-t border-white/[0.04]">
                     <div className="grid grid-cols-2 gap-4">
-                      <div className="flex items-center justify-between p-3 rounded-lg bg-white/[0.02]">
-                        <span className="text-sm text-gray-400">
-                          {pool.tokenA.icon} {pool.tokenA.symbol} Reserve
+                      <div className="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] border border-white/[0.04]">
+                        <span className="text-sm text-gray-400 flex items-center gap-2">
+                          <HiFire className="w-4 h-4 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+                          {pool.tokenA.symbol} Reserve
                         </span>
-                        <span className="text-sm font-medium text-white">{pool.reserveA}</span>
+                        <span className="text-sm font-medium text-white font-mono">{pool.reserveA}</span>
                       </div>
-                      <div className="flex items-center justify-between p-3 rounded-lg bg-white/[0.02]">
-                        <span className="text-sm text-gray-400">
-                          {pool.tokenB.icon} {pool.tokenB.symbol} Reserve
+                      <div className="flex items-center justify-between p-3 rounded-lg bg-white/[0.02] border border-white/[0.04]">
+                        <span className="text-sm text-gray-400 flex items-center gap-2">
+                          <HiBolt className="w-4 h-4 text-orange-400 drop-shadow-[0_0_8px_rgba(255,140,0,0.6)]" />
+                          {pool.tokenB.symbol} Reserve
                         </span>
-                        <span className="text-sm font-medium text-white">{pool.reserveB}</span>
+                        <span className="text-sm font-medium text-white font-mono">{pool.reserveB}</span>
                       </div>
                     </div>
                   </div>

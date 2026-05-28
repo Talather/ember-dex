@@ -1,6 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { HiFire, HiBolt } from "react-icons/hi2";
+import type { IconType } from "react-icons";
+
+const TOKEN_ICON_MAP: Record<string, { component: IconType; className: string }> = {
+  EMBER: {
+    component: HiFire,
+    className: "text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]",
+  },
+  BLAZE: {
+    component: HiBolt,
+    className: "text-orange-400 drop-shadow-[0_0_8px_rgba(255,140,0,0.6)]",
+  },
+};
 
 interface Token {
   symbol: string;
@@ -31,20 +44,26 @@ export function TokenInput({
   showMax = false,
   onMax,
 }: TokenInputProps) {
+  const iconEntry = TOKEN_ICON_MAP[token.icon] ?? TOKEN_ICON_MAP[token.symbol];
+  const IconComponent = iconEntry?.component;
+  const iconClass = iconEntry?.className ?? "";
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-xl border border-white/[0.06] bg-dark-900/60 p-4"
+      className="relative rounded-2xl border border-white/[0.06] bg-dark-900/60 p-5
+                 hover:border-white/[0.1] transition-colors group"
     >
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-sm text-gray-400">{label}</span>
+      <div className="flex items-center justify-between mb-3">
+        <span className="text-sm text-gray-400 font-medium">{label}</span>
         {balance && (
           <span className="text-sm text-gray-500">
-            Balance: <span className="text-gray-300">{balance}</span>
+            Balance: <span className="text-gray-300 font-mono">{balance}</span>
           </span>
         )}
       </div>
+
       <div className="flex items-center gap-3">
         <input
           type="number"
@@ -52,31 +71,40 @@ export function TokenInput({
           onChange={(e) => onChange(e.target.value)}
           placeholder="0.0"
           disabled={disabled}
-          className="flex-1 bg-transparent text-2xl font-medium text-white
-                     placeholder-gray-600 outline-none [appearance:textfield]
+          className="flex-1 bg-transparent text-3xl font-semibold text-white font-mono
+                     placeholder-gray-700 outline-none [appearance:textfield]
                      [&::-webkit-outer-spin-button]:appearance-none
                      [&::-webkit-inner-spin-button]:appearance-none"
         />
+
         <div className="flex items-center gap-2">
           {showMax && onMax && (
             <button
               onClick={onMax}
-              className="text-xs font-semibold text-ember-400 hover:text-ember-300 
-                         bg-ember-500/10 px-2 py-1 rounded-md transition-colors"
+              className="text-xs font-bold text-ember-400 hover:text-ember-300
+                         bg-ember-500/10 hover:bg-ember-500/20 px-3 py-1.5 rounded-lg
+                         transition-all hover:shadow-[0_0_12px_rgba(255,51,51,0.3)]
+                         border border-ember-500/20 hover:border-ember-500/40"
             >
               MAX
             </button>
           )}
+
           <div
-            className="flex items-center gap-2 rounded-full px-3 py-1.5
+            className="flex items-center gap-2.5 rounded-full px-4 py-2
                         border border-white/10 bg-white/5 cursor-pointer
-                        hover:bg-white/10 transition-colors"
+                        hover:bg-white/10 transition-all
+                        hover:border-ember-500/30 hover:shadow-[0_0_12px_rgba(255,51,51,0.15)]"
           >
-            <span className="text-lg">{token.icon}</span>
-            <span className="font-semibold text-white">{token.symbol}</span>
+            {IconComponent && (
+              <IconComponent className={`w-5 h-5 ${iconClass}`} />
+            )}
+            <span className="font-semibold text-white text-sm">{token.symbol}</span>
           </div>
         </div>
       </div>
+
+      <div className="absolute bottom-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-ember-500/20 to-transparent" />
     </motion.div>
   );
 }

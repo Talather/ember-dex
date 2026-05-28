@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAccount } from "wagmi";
-import { parseUnits, formatUnits } from "viem";
+import { HiCog6Tooth, HiArrowsRightLeft } from "react-icons/hi2";
 import { GlassCard } from "../ui/GlassCard";
 import { EmberButton } from "../ui/EmberButton";
 import { TokenInput } from "../ui/TokenInput";
@@ -23,7 +23,6 @@ export function SwapCard() {
   const tokenIn = TOKEN_LIST[tokenInIndex];
   const tokenOut = TOKEN_LIST[tokenOutIndex];
 
-  // Simulated price calculation (in production, this reads from the contract)
   useEffect(() => {
     if (inputAmount && parseFloat(inputAmount) > 0) {
       const input = parseFloat(inputAmount);
@@ -57,11 +56,9 @@ export function SwapCard() {
 
     setIsSwapping(true);
     try {
-      // Simulate swap transaction
       await new Promise((resolve) => setTimeout(resolve, 2000));
       toast.success(
-        `Swapped ${inputAmount} ${tokenIn.symbol} for ${outputAmount} ${tokenOut.symbol}`,
-        { icon: "🔥" }
+        `Swapped ${inputAmount} ${tokenIn.symbol} for ${outputAmount} ${tokenOut.symbol}`
       );
       setInputAmount("");
       setOutputAmount("");
@@ -78,147 +75,156 @@ export function SwapCard() {
       : null;
 
   return (
-    <GlassCard
-      className="w-full max-w-[480px] mx-auto p-6"
-      glow
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.4 }}
-    >
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold text-white">Swap</h2>
-        <button
-          onClick={() => setShowSettings(!showSettings)}
-          className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
-        >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-        </button>
-      </div>
+    <div className="relative w-full max-w-[480px] mx-auto">
+      {/* Animated ember glow ring */}
+      <div className="absolute -inset-[2px] rounded-3xl bg-gradient-to-r from-ember-500/20 via-orange-500/10 to-ember-500/20 blur-sm opacity-60 animate-pulse pointer-events-none" />
 
-      {/* Slippage Settings */}
-      <AnimatePresence>
-        {showSettings && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="mb-4 overflow-hidden"
+      <GlassCard
+        className="relative w-full p-6"
+        glow
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4 }}
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between mb-2">
+          <h2 className="text-xl font-bold text-white">Swap</h2>
+          <motion.button
+            whileHover={{ rotate: 90 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => setShowSettings(!showSettings)}
+            className="p-2 rounded-xl text-gray-400 hover:text-ember-400 hover:bg-white/5
+                       transition-all hover:shadow-[0_0_12px_rgba(255,51,51,0.2)]"
           >
-            <div className="rounded-xl border border-white/[0.06] bg-dark-900/40 p-4">
-              <p className="text-sm text-gray-400 mb-3">Slippage Tolerance</p>
-              <div className="flex gap-2">
-                {["0.1", "0.5", "1.0"].map((val) => (
-                  <button
-                    key={val}
-                    onClick={() => setSlippage(val)}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors
-                      ${slippage === val
-                        ? "bg-ember-500/20 text-ember-400 border border-ember-500/30"
-                        : "bg-white/5 text-gray-400 border border-transparent hover:text-white"}`}
-                  >
-                    {val}%
-                  </button>
-                ))}
-                <input
-                  type="number"
-                  value={slippage}
-                  onChange={(e) => setSlippage(e.target.value)}
-                  className="w-20 px-3 py-1.5 rounded-lg text-sm bg-white/5 border border-white/10
-                             text-white text-center outline-none focus:border-ember-500/40"
-                  placeholder="Custom"
-                />
+            <HiCog6Tooth className="w-5 h-5 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+          </motion.button>
+        </div>
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-ember-500/40 to-transparent mb-5" />
+
+        {/* Slippage Settings */}
+        <AnimatePresence>
+          {showSettings && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="mb-4 overflow-hidden"
+            >
+              <div className="rounded-xl border border-white/[0.06] bg-dark-900/40 p-4">
+                <p className="text-sm text-gray-400 mb-3">Slippage Tolerance</p>
+                <div className="flex gap-2">
+                  {["0.1", "0.5", "1.0"].map((val) => (
+                    <button
+                      key={val}
+                      onClick={() => setSlippage(val)}
+                      className={`px-3 py-1.5 rounded-lg text-sm font-medium font-mono transition-all
+                        ${slippage === val
+                          ? "bg-ember-500/20 text-ember-400 border border-ember-500/30 shadow-[0_0_8px_rgba(255,51,51,0.2)]"
+                          : "bg-white/5 text-gray-400 border border-transparent hover:text-white"}`}
+                    >
+                      {val}%
+                    </button>
+                  ))}
+                  <input
+                    type="number"
+                    value={slippage}
+                    onChange={(e) => setSlippage(e.target.value)}
+                    className="w-20 px-3 py-1.5 rounded-lg text-sm bg-white/5 border border-white/10
+                               text-white text-center font-mono outline-none focus:border-ember-500/40"
+                    placeholder="Custom"
+                  />
+                </div>
               </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Token Inputs */}
+        <div className="space-y-1 relative">
+          <TokenInput
+            label="You pay"
+            value={inputAmount}
+            onChange={setInputAmount}
+            token={tokenIn}
+            balance="100,000.00"
+            showMax
+            onMax={() => setInputAmount("100000")}
+          />
+
+          {/* Flip button */}
+          <div className="flex justify-center -my-3 relative z-10">
+            <motion.button
+              whileHover={{ rotate: 180, scale: 1.05 }}
+              whileTap={{ scale: 0.9 }}
+              transition={{ duration: 0.3 }}
+              onClick={handleFlipTokens}
+              className="h-12 w-12 rounded-2xl border border-white/10 bg-dark-800
+                         flex items-center justify-center text-gray-400 hover:text-ember-400
+                         hover:border-ember-500/40 transition-all shadow-lg
+                         hover:shadow-[0_0_16px_rgba(255,51,51,0.3)]"
+            >
+              <HiArrowsRightLeft className="w-5 h-5 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+            </motion.button>
+          </div>
+
+          <TokenInput
+            label="You receive"
+            value={outputAmount}
+            onChange={() => {}}
+            token={tokenOut}
+            balance="100,000.00"
+            disabled
+          />
+        </div>
+
+        {/* Exchange Rate */}
+        {exchangeRate && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="mt-4 px-4 py-3 rounded-xl bg-white/[0.02] border border-white/[0.04]"
+          >
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-gray-400">Rate</span>
+              <span className="text-gray-300 font-mono">
+                1 {tokenIn.symbol} = {exchangeRate} {tokenOut.symbol}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-sm mt-1.5">
+              <span className="text-gray-400">Slippage</span>
+              <span className="text-gray-300 font-mono">{slippage}%</span>
+            </div>
+            <div className="flex items-center justify-between text-sm mt-1.5">
+              <span className="text-gray-400">Fee</span>
+              <span className="text-gray-300 font-mono">0.3%</span>
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
 
-      {/* Token Inputs */}
-      <div className="space-y-1 relative">
-        <TokenInput
-          label="You pay"
-          value={inputAmount}
-          onChange={setInputAmount}
-          token={tokenIn}
-          balance="100,000.00"
-          showMax
-          onMax={() => setInputAmount("100000")}
-        />
-
-        {/* Flip button */}
-        <div className="flex justify-center -my-3 relative z-10">
-          <motion.button
-            whileHover={{ rotate: 180 }}
-            whileTap={{ scale: 0.9 }}
-            transition={{ duration: 0.3 }}
-            onClick={handleFlipTokens}
-            className="h-10 w-10 rounded-xl border border-white/10 bg-dark-800
-                       flex items-center justify-center text-gray-400 hover:text-ember-400
-                       hover:border-ember-500/30 transition-colors shadow-lg"
-          >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
-            </svg>
-          </motion.button>
+        {/* Swap Button */}
+        <div className="mt-6">
+          {!isConnected ? (
+            <EmberButton fullWidth size="lg" disabled>
+              Connect Wallet to Swap
+            </EmberButton>
+          ) : (
+            <EmberButton
+              fullWidth
+              size="lg"
+              loading={isSwapping}
+              disabled={!inputAmount || parseFloat(inputAmount) <= 0}
+              onClick={handleSwap}
+            >
+              {isSwapping ? "Swapping..." : "Swap"}
+            </EmberButton>
+          )}
         </div>
 
-        <TokenInput
-          label="You receive"
-          value={outputAmount}
-          onChange={() => {}}
-          token={tokenOut}
-          balance="100,000.00"
-          disabled
-        />
-      </div>
-
-      {/* Exchange Rate */}
-      {exchangeRate && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="mt-4 px-4 py-3 rounded-xl bg-white/[0.02] border border-white/[0.04]"
-        >
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-gray-400">Rate</span>
-            <span className="text-gray-300">
-              1 {tokenIn.symbol} = {exchangeRate} {tokenOut.symbol}
-            </span>
-          </div>
-          <div className="flex items-center justify-between text-sm mt-1">
-            <span className="text-gray-400">Slippage</span>
-            <span className="text-gray-300">{slippage}%</span>
-          </div>
-          <div className="flex items-center justify-between text-sm mt-1">
-            <span className="text-gray-400">Fee</span>
-            <span className="text-gray-300">0.3%</span>
-          </div>
-        </motion.div>
-      )}
-
-      {/* Swap Button */}
-      <div className="mt-6">
-        {!isConnected ? (
-          <EmberButton fullWidth size="lg" disabled>
-            Connect Wallet to Swap
-          </EmberButton>
-        ) : (
-          <EmberButton
-            fullWidth
-            size="lg"
-            loading={isSwapping}
-            disabled={!inputAmount || parseFloat(inputAmount) <= 0}
-            onClick={handleSwap}
-          >
-            {isSwapping ? "Swapping..." : "Swap"}
-          </EmberButton>
-        )}
-      </div>
-    </GlassCard>
+        {/* Powered by footer */}
+        <p className="text-center text-[11px] text-gray-600 mt-4 tracking-wide">
+          Powered by EmberDEX
+        </p>
+      </GlassCard>
+    </div>
   );
 }

@@ -168,13 +168,13 @@ export const TOKEN_LIST = [
     name: "Ember Token",
     address: CONTRACTS.TOKEN_A,
     color: "#FF4444",
-    icon: "🔥",
+    icon: "EMBER",
   },
   {
     symbol: "BLAZE",
     name: "Blaze Token",
     address: CONTRACTS.TOKEN_B,
     color: "#FF8C00",
-    icon: "⚡",
+    icon: "BLAZE",
   },
 ];

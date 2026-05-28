@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
+import { HiArrowsRightLeft, HiCheckCircle, HiLockClosed } from "react-icons/hi2";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SwapCard } from "@/components/swap/SwapCard";
@@ -24,8 +25,11 @@ export default function SwapPage() {
           className="max-w-7xl mx-auto"
         >
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-white mb-2">Swap Tokens</h1>
-            <p className="text-gray-400">
+            <div className="flex items-center justify-center gap-3 mb-3">
+              <HiArrowsRightLeft className="w-7 h-7 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+              <h1 className="text-3xl font-bold text-white">Swap Tokens</h1>
+            </div>
+            <p className="text-gray-400 max-w-md mx-auto">
               Trade tokens instantly with minimal slippage
             </p>
           </div>
@@ -40,11 +44,17 @@ export default function SwapPage() {
             className="max-w-[480px] mx-auto mt-6 flex items-center justify-center gap-6 text-sm text-gray-500"
           >
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-green-400" />
+              <HiCheckCircle className="w-4 h-4 text-green-400 drop-shadow-[0_0_6px_rgba(74,222,128,0.5)]" />
               Pool Active
             </div>
-            <div>Fee: 0.3%</div>
-            <div>TVL: $200K</div>
+            <div className="flex items-center gap-2">
+              <HiArrowsRightLeft className="w-3.5 h-3.5 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+              <span className="font-mono">Fee: 0.3%</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <HiLockClosed className="w-3.5 h-3.5 text-ember-400 drop-shadow-[0_0_8px_rgba(255,51,51,0.6)]" />
+              <span className="font-mono">TVL: $200K</span>
+            </div>
           </motion.div>
         </motion.div>
       </main>
